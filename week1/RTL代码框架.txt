@@ -1,0 +1,20 @@
+module counter (
+    input  wire clk,
+    input  wire rst_n,
+    output reg  [3:0] cnt
+);
+
+    // 1. 信号定义
+
+    // 2. 组合逻辑
+    // assign ...
+
+    // 3. 时序逻辑
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n)
+            cnt <= 4'd0;
+        else
+            cnt <= cnt + 1'b1;
+    end
+
+endmodule
