@@ -1,4 +1,4 @@
-day4总结：
+Xday4总结：
 .cshrc 是 Linux 中 Csh/Tcsh 的用户级 Shell 初始化配置文件，用于设置：
 - 命令别名：alias ll 'ls -l'
 - 环境变量：setenv
