@@ -1,0 +1,70 @@
+day02:
+systemverilog第十章 .cshrc学习 SAR ADC RTL和TB源码阅读 
+今日 SAR ADC UVM 仿真实践总结
+一、今天做了什么？
+1. 熟悉公司 SVN 中的数字验证工程目录，理解 TB 与 TC 的区别。
+2. 定位 SAR ADC 的 UVM 测试用例及虚拟序列。
+3. 学习 Makefile、filelist、SourceMe 的作用。
+4. 配置 RTL、DV、模拟模型以及 VIP 环境。
+5. 完成 VCS 编译，推进 UVM 仿真并排查运行异常。
+6. 初步理解 UVM Factory、Factory Override 和 VIP。# **今日 SAR ADC UVM 仿真实践总结**
+
+## **一、今天做了什么？**
+
+1. 熟悉公司 SVN 中的数字验证工程目录，理解 TB 与 TC 的区别。
+2. 定位 SAR ADC 的 UVM 测试用例及虚拟序列。
+3. 学习 Makefile、filelist、SourceMe 的作用。
+4. 配置 RTL、DV、模拟模型以及 VIP 环境。
+5. 完成 VCS 编译，推进 UVM 仿真并排查运行异常。
+6. 初步理解 UVM Factory、Factory Override 和 VIP。
+
+## **二、遇到的问题及解决过程**
+
+| 问题               | 原因                  | 解决方法                               |
+| ---------------- | ------------------- | ---------------------------------- |
+| 找不到 `dig_top.f`  | RTL_HOME 未配置        | 查找实际文件并设置环境变量                      |
+| 找不到模拟模型路径        | MODEL_HOME 未配置      | 定位 model 目录并配置                     |
+| 找不到 `dig_top.v`  | DIG_RTL_PATH 未正确配置  | 检查子级 filelist 并配置路径                |
+| 找不到 `simv`       | 前期编译失败              | 解决路径问题后重新编译                        |
+| DesignWare 初始化失败 | DESIGNWARE_HOME 未配置 | 查找公司 VIP 环境初始化脚本                   |
+| VIP 授权初始化失败      | 疑似编译与运行版本不一致        | 切换至 2025.03 环境并重新编译                |
+| UVM 测试类找不到       | 测试名称拼写错误            | 将 `sar-adc_test` 改为 `sar_adc_test` |
+
+## **三、使用的重点命令**
+
+| 命令                                      | 作用            |
+| --------------------------------------- | ------------- |
+| `pwd`                                   | 查看当前路径        |
+| `ls -l`                                 | 查看目录及文件详细信息   |
+| `find . -iname "*adc*"`                 | 查找 ADC 相关文件   |
+| `grep -RinE`                            | 递归搜索代码关键词     |
+| `grep -n "class" tc/adc_test_lib.sv`    | 定位 UVM 测试类    |
+| `cat Makefile`                          | 查看编译脚本        |
+| `sed -n '19,66p' Makefile`              | 查看指定行范围       |
+| `printenv`                              | 查看环境变量        |
+| `setenv`                                | 设置环境变量        |
+| `source`                                | 加载环境配置脚本      |
+| `which vcs`                             | 查找工具位置        |
+| `bsub -Is`                              | 提交交互式计算任务     |
+| `make cmp FSDB=1`                       | 编译工程          |
+| `make sim testname=sar_adc_test FSDB=1` | 执行指定测试并开启波形记录 |
+| `tail -50 log.sar_adc_test`             | 查看仿真日志        |
+| `make verdi`                            | 打开波形          |
+
+## **四、工程排错思路**
+
+```
+定位测试用例
+    ↓
+分析 Makefile 和 filelist
+    ↓
+配置工程环境变量
+    ↓
+解决编译错误
+    ↓
+解决 VIP 初始化错误
+    ↓
+检查 UVM 测试名称
+    ↓
+功能仿真与波形分析
+```
